@@ -1,0 +1,7 @@
+# Knowledge-extraction override for dell-csi-extensions.
+# The component's only source is protobuf (.proto) plus the Go code generated from it.
+# The default config skips *.pb.go, which leaves nothing to inventory, so this
+# override keeps the generated Go in scope. The .proto files remain the source of
+# truth and are recorded as each feature's spec_docs in FEATURES.yaml.
+inventory:
+  skip_globs: ["*_generated.*", "*_pb2.py", "*.min.js"]
